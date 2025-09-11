@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IndestruCell - A Evolução da Resistência</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0A0A0A;
+            color: #EAEAEA;
+        }
+        .hero-gradient {
+            background: radial-gradient(circle at 50% 30%, rgba(58, 110, 255, 0.15 ), rgba(10, 10, 10, 0) 50%);
+        }
+        .feature-card {
+            background-color: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(58, 110, 255, 0.1);
+        }
+        .testimonial-card {
+            background-color: #181818;
+            border: 1px solid #282828;
+        }
+        .cta-button {
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(58, 110, 255, 0.2);
+        }
+        .cta-button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(58, 110, 255, 0.3);
+        }
+        .partner-logo {
+            transition: transform 0.3s ease;
+        }
+        .partner-logo:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Cabeçalho -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-black/50 backdrop-blur-lg border-b border-gray-800">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-white">Indestru<span class="text-blue-500">Cell</span></h1>
+            <nav class="hidden md:flex space-x-8 items-center">
+                <a href="#features" class="text-gray-300 hover:text-white transition-colors">Tecnologia</a>
+                <a href="#testimonials" class="text-gray-300 hover:text-white transition-colors">Depoimentos</a>
+                <a href="#faq" class="text-gray-300 hover:text-white transition-colors">FAQ</a>
+                <a href="#contact" class="bg-blue-600 text-white px-5 py-2 rounded-full font-semibold hover:bg-blue-500 transition-colors">Compre Agora</a>
+            </nav>
+            <button class="md:hidden text-white">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Seção Principal (Hero ) -->
+    <main class="pt-24 hero-gradient">
+        <section class="container mx-auto px-6 text-center py-20 lg:py-32">
+            <h2 class="text-4xl md:text-6xl font-extrabold text-white leading-tight">
+                O Fim das Telas Quebradas.
+            </h2>
+            <p class="mt-6 text-lg md:text-xl text-gray-400 max-w-3xl mx-auto">
+                Apresentamos o IndestruCell, o smartphone projetado para resistir ao seu dia a dia, não importa o quão intenso ele seja. Tecnologia de ponta encontra durabilidade militar.
+            </p>
+            <div class="mt-10">
+                <a href="/" class="cta-button bg-blue-600 text-white px-8 py-4 rounded-full font-bold text-lg inline-block">
+                    Descubra a Resistência
+                </a>
+            </div>
+            <div class="mt-16">
+                <!-- Imagem do produto - substitua pelo URL da sua imagem -->
+                <img src="https://i.imgur.com/gC2gYvR.png" alt="Smartphone IndestruCell" class="max-w-sm mx-auto drop-shadow-2xl">
+            </div>
+        </section>
+
+        <!-- Seção de Prova Social (Parceiros ) -->
+        <section class="py-12 bg-black/20">
+            <div class="container mx-auto px-6">
+                <p class="text-center text-gray-500 font-medium">CONFIADO PELAS MAIORES MARCAS DE TECNOLOGIA E AVENTURA</p>
+                <div class="mt-8 flex justify-center items-center space-x-8 md:space-x-12 flex-wrap">
+                    <!-- Substitua pelos logos dos seus parceiros -->
+                    <img src="https://via.placeholder.com/120x40/ffffff/cccccc?text=TechCorp" alt="Logo Parceiro" class="h-8 opacity-60 partner-logo">
+                    <img src="https://via.placeholder.com/120x40/ffffff/cccccc?text=GearUp" alt="Logo Parceiro" class="h-8 opacity-60 partner-logo">
+                    <img src="https://via.placeholder.com/120x40/ffffff/cccccc?text=InovaTech" alt="Logo Parceiro" class="h-8 opacity-60 partner-logo">
+                    <img src="https://via.placeholder.com/120x40/ffffff/cccccc?text=AdventureCo" alt="Logo Parceiro" class="h-8 opacity-60 partner-logo">
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Features -->
+        <section id="features" class="py-20 lg:py-28">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h3 class="text-3xl md:text-4xl font-bold text-white">Engenharia à Prova de Tudo</h3>
+                    <p class="mt-4 text-gray-400 max-w-2xl mx-auto">Cada componente foi escolhido e testado para máxima durabilidade e performance.</p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Card 1 -->
+                    <div class="feature-card p-8 rounded-2xl">
+                        <h4 class="text-xl font-bold text-white">Tela de Safira Sintética</h4>
+                        <p class="mt-3 text-gray-400">Praticamente à prova de riscos e impactos. A mesma tecnologia usada em relógios de luxo, agora protegendo seu smartphone.</p>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="feature-card p-8 rounded-2xl">
+                        <h4 class="text-xl font-bold text-white">Corpo de Titânio Aeroespacial</h4>
+                        <p class="mt-3 text-gray-400">Leve, resistente e com uma estrutura interna que absorve choques, protegendo os componentes internos de quedas de até 3 metros.</p>
+                    </div>
+                    <!-- Card 3 -->
+                    <div class="feature-card p-8 rounded-2xl">
+                        <h4 class="text-xl font-bold text-white">Bateria de Longa Duração</h4>
+                        <p class="mt-3 text-gray-400">Até 48 horas de uso contínuo. Porque um celular indestrutível não pode te deixar na mão por falta de energia.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Depoimentos -->
+        <section id="testimonials" class="py-20 lg:py-28 bg-black/20">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h3 class="text-3xl md:text-4xl font-bold text-white">Não Acredite Apenas na Nossa Palavra</h3>
+                    <p class="mt-4 text-gray-400 max-w-2xl mx-auto">Veja o que nossos clientes estão dizendo.</p>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="testimonial-card p-8 rounded-2xl">
+                        <p class="text-gray-300">"Deixei meu IndestruCell cair de uma escada. Peguei, limpei e continuei usando. Nenhum arranhão. Inacreditável."</p>
+                        <div class="mt-6 flex items-center">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Foto do cliente" class="w-12 h-12 rounded-full">
+                            <div class="ml-4">
+                                <p class="font-bold text-white">Carlos M.</p>
+                                <p class="text-sm text-gray-500">Engenheiro Civil</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card p-8 rounded-2xl">
+                        <p class="text-gray-300">"Finalmente um celular que acompanha meu ritmo. Faço trilhas e escaladas, e agora não me preocupo mais com o aparelho."</p>
+                        <div class="mt-6 flex items-center">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Foto do cliente" class="w-12 h-12 rounded-full">
+                            <div class="ml-4">
+                                <p class="font-bold text-white">Juliana S.</p>
+                                <p class="text-sm text-gray-500">Fotógrafa de Aventura</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card p-8 rounded-2xl">
+                        <p class="text-gray-300">"A performance é tão boa quanto a resistência. Rápido, câmera excelente e a bateria dura uma eternidade. Vale cada centavo."</p>
+                        <div class="mt-6 flex items-center">
+                            <img src="https://randomuser.me/api/portraits/men/56.jpg" alt="Foto do cliente" class="w-12 h-12 rounded-full">
+                            <div class="ml-4">
+                                <p class="font-bold text-white">Ricardo F.</p>
+                                <p class="text-sm text-gray-500">Desenvolvedor</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Contato/CTA Final -->
+        <section id="contact" class="py-20 lg:py-32">
+            <div class="container mx-auto px-6 text-center">
+                <h3 class="text-3xl md:text-4xl font-bold text-white">Pronto para a Durabilidade Extrema?</h3>
+                <p class="mt-4 text-gray-400 max-w-2xl mx-auto">Garanta seu IndestruCell hoje e junte-se à revolução dos smartphones que duram.</p>
+                <div class="mt-10">
+                    <a href="/" class="cta-button bg-blue-600 text-white px-8 py-4 rounded-full font-bold text-lg inline-block">
+                        Comprar Agora
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="bg-black border-t border-gray-800">
+        <div class="container mx-auto px-6 py-8 text-center text-gray-500">
+            <p>&copy; 2025 IndestruCell. Todos os direitos reservados.</p>
+            <div class="mt-4 space-x-6">
+                <a href="#" class="hover:text-white">Política de Privacidade</a>
+                <a href="#" class="hover:text-white">Termos de Uso</a>
+                <a href="#" class="hover:text-white">Contato</a>
+            >
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
+
+
