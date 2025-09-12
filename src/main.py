@@ -48,7 +48,9 @@ CORS(app, origins=["*"], supports_credentials=True)
 app.register_blueprint(auth_bp, url_prefix='/api/auth')
 app.register_blueprint(products_bp, url_prefix='/api/products')
 app.register_blueprint(addresses_bp, url_prefix='/api/addresses')
-app.register_blueprint(admin_bp, url_prefix='/api/admin')app.register_blueprint(upload_bp, url_prefix=\'/api/upload\')
+app.register_blueprint(admin_bp, url_prefix='/api/admin')
+app.register_blueprint(upload_bp, url_prefix='/api/upload')
+
 # Cria diretórios necessários
 os.makedirs(os.path.dirname(database_path), exist_ok=True)
 os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
@@ -97,4 +99,5 @@ def health_check():
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000, debug=True)
+
 
