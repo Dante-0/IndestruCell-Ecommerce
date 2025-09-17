@@ -20,7 +20,7 @@ from src.routes.auth import auth_bp
 from src.routes.products import products_bp
 from src.routes.addresses import addresses_bp
 from src.routes.admin import admin_bp
-from src.routes.upload import upload_bp
+
 
 app = Flask(__name__)
 
@@ -49,11 +49,9 @@ app.register_blueprint(auth_bp, url_prefix="/api/auth")
 app.register_blueprint(products_bp, url_prefix="/api/products")
 app.register_blueprint(addresses_bp, url_prefix="/api/addresses")
 app.register_blueprint(admin_bp, url_prefix="/api/admin")
-app.register_blueprint(upload_bp, url_prefix="/api/upload")
-
 # Cria diretórios necessários
 os.makedirs(os.path.dirname(database_path), exist_ok=True)
-os.makedirs(app.config["UPLOAD_FOLDER"], exist_ok=True)
+# os.makedirs(app.config["UPLOAD_FOLDER"], exist_ok=True) # Temporariamente desabilitado
 
 # Inicializa banco de dados
 with app.app_context():
