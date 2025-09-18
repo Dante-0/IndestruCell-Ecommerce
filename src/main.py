@@ -22,7 +22,7 @@ from src.routes.addresses import addresses_bp
 from src.routes.admin import admin_bp
 
 
-app = Flask(__name__)
+app = Flask(__name__, static_folder=os.path.join(os.path.dirname(__file__), 'static'))
 
 # Configurações
 app.config["SECRET_KEY"] = os.getenv("SECRET_KEY", "indestrucell_super_secret_key_2024_production")
@@ -80,8 +80,20 @@ def health_check():
     """Endpoint de verificação de saúde da API"""
     return {"status": "ok", "message": "IndestruCell API is running"}, 200
 
+@app.route("/")
+def serve_root():
+    return send_from_directory(app.static_folder, "index.html")
+
+@app.route("/<path:path>")
+def serve_static(path):
+    if path.startswith("api/") or path.startswith("static/"):
+        # Deixa o Flask lidar com as rotas da API e arquivos estáticos normais
+        return app.send_static_file(path)
+    # Para todas as outras rotas, serve o index.html para o roteamento do React
+    return send_from_directory(app.static_folder, "index.html")
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000, debug=True)
+
 
 
