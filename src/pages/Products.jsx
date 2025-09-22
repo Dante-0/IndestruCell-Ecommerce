@@ -49,8 +49,7 @@ const Products = () => {
 
   useEffect(() => {
     handleFilter()
-  }, [selectedCategory, selectedBrand, searchTerm, sortBy, products])ate('name')
-
+ }, [selectedCategory, selectedBrand, searchTerm, sortBy, products])
   const handleFilter = () => {
     let filtered = products
 
@@ -240,8 +239,6 @@ const Products = () => {
             </Card>
           ))}
         </div>
-        )}
-
         {/* Mensagem quando não há resultados */}
         {!loading && !error && filteredProducts.length === 0 && (
           <div className="text-center py-12">
