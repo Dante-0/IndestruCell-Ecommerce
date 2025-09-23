@@ -6,7 +6,7 @@ import json
 
 products_bp = Blueprint('products', __name__)
 
-@products_bp.route('/products', methods=['GET'])
+@products_bp.route('/', methods=['GET'])
 def get_products():
     """Lista todos os produtos com filtros opcionais"""
     try:
@@ -103,7 +103,7 @@ def get_product(product_id):
     except Exception as e:
         return jsonify({'error': 'Erro interno do servidor'}), 500
 
-@products_bp.route('/products', methods=['POST'])
+@products_bp.route('/', methods=['POST'])
 @jwt_required()
 def create_product():
     """Cria um novo produto (apenas admin)"""
@@ -243,7 +243,7 @@ def delete_product(product_id):
         db.session.rollback()
         return jsonify({'error': 'Erro interno do servidor'}), 500
 
-@products_bp.route('/products/categories', methods=['GET'])
+@products_bp.route('/categories', methods=['GET'])
 def get_categories():
     """Retorna todas as categorias disponíveis"""
     try:
@@ -255,7 +255,7 @@ def get_categories():
     except Exception as e:
         return jsonify({'error': 'Erro interno do servidor'}), 500
 
-@products_bp.route('/products/brands', methods=['GET'])
+@products_bp.route('/brands', methods=['GET'])
 def get_brands():
     """Retorna todas as marcas disponíveis"""
     try:
