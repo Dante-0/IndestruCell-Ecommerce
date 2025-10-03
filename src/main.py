@@ -84,13 +84,26 @@ def health_check():
 def serve_root():
     return send_from_directory(app.static_folder, "index.html")
 
+@app.route("/assets/<path:filename>")
+def serve_assets(filename):
+    return send_from_directory(os.path.join(app.static_folder, "assets"), filename)
+
+@app.route("/favicon.ico")
+def serve_favicon():
+    return send_from_directory(app.static_folder, "favicon.ico")
+
 @app.route("/<path:path>")
 def serve_static(path):
-    if path.startswith("api/") or path.startswith("static/") or path.startswith("assets/"):
-        # Deixa o Flask lidar com as rotas da API e arquivos estáticos normais
+    # Se for uma rota da API, deixa o Flask lidar
+    if path.startswith("api/"):
         return app.send_static_file(path)
-    # Para todas as outras rotas, serve o index.html para o roteamento do React
-    return send_from_directory(app.static_folder, "index.html")
+    
+    # Tenta servir o arquivo estático primeiro
+    try:
+        return send_from_directory(app.static_folder, path)
+    except:
+        # Se não encontrar o arquivo, serve o index.html para o roteamento do React
+        return send_from_directory(app.static_folder, "index.html")
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000, debug=True)
